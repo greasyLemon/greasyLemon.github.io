@@ -37,7 +37,7 @@ a{color:inherit}
 img,svg,canvas{display:block;max-width:100%}
 h1,h2,h3{margin:0;line-height:1.02;font-weight:900}
 p{margin:0}
-code{font:14px var(--mono);background:rgba(31,63,209,.08);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
+code{font:14px var(--mono);background:rgba(31,63,209,.08);padding:1px 5px;border-radius:3px;white-space:nowrap}
 .band{padding-block:clamp(48px,7vw,104px);padding-inline:clamp(24px,4.6vw,72px)}
 .wrap{max-width:1240px;margin:0 auto}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
@@ -133,7 +133,7 @@ h1{font-size:clamp(52px,7vw,96px);font-stretch:115%;letter-spacing:-.02em}
 .smain{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,64px)}
 @media(max-width:900px){.smain{grid-template-columns:minmax(0,1fr)}}
 .ttl{display:flex;align-items:center;gap:14px}
-.ttl h3{font-size:clamp(32px,3.6vw,46px);font-stretch:110%}
+.ttl h3{font-size:clamp(32px,3.6vw,46px);font-stretch:110%;text-wrap:balance}
 .sub{font:15px var(--mono);color:var(--mute);margin:10px 0 18px}
 .body p+p{margin-top:12px}
 .kicker{font:700 13px var(--mono);margin:26px 0 8px}
@@ -460,10 +460,10 @@ html.snapping :is(nav,.snap-pt,.reserved,#uni>.wrap,#activity>.wrap,#contact>.wr
     <article class="sheet">
       <div class="smain">
         <div class="body">
-          <div class="ttl"><span class="bub">B</span><h3>VT-cv3d</h3></div>
-          <p class="sub">3D pose of packages from RGB-D</p>
-          <p>Finds each package in an RGB-D frame and works out where it is, <code>x y z</code> in metres, and how it is turned, as an axis-angle vector <code>Rx Ry Rz</code>.</p>
-          <p>Detection alone is not enough here: the masks are refined with FastSAM, the belt is removed as a plane, and the pose comes from fitting the package's top face in 3D. Tilted, roof-like boxes get a multi-plane fit.</p>
+          <div class="ttl"><span class="bub">B</span><h3>Pose estimation for parcel picking</h3></div>
+          <p class="sub">RGB-D · instance segmentation · point-cloud geometry</p>
+          <p>A robot arm picking parcels from a conveyor needs to know where each parcel is and how it is oriented before it can plan a grasp.</p>
+          <p>This pipeline estimates the 6-DoF pose of every parcel in a single RGB-D frame: its position <code>x y z</code> in metres and its rotation as an axis-angle vector <code>Rx Ry Rz</code>. Parcels are segmented with a custom-trained YOLO model and the masks are refined with FastSAM. The conveyor is removed by RANSAC plane fitting, and each pose is computed from the parcel's top face, with a multi-plane fit for tilted boxes.</p>
           <p class="kicker">Notes</p>
           <ol class="notes">
             <li>One global seed makes every run deterministic.</li>
@@ -480,13 +480,13 @@ html.snapping :is(nav,.snap-pt,.reserved,#uni>.wrap,#activity>.wrap,#contact>.wr
     <article class="sheet" id="robot-sheet">
       <div class="rgrid">
         <div class="body">
-          <div class="ttl"><span class="bub">C</span><h3>Social robot head</h3></div>
-          <p class="sub">Engineering thesis · vision-guided 3-DOF neck · May 2026</p>
-          <p>A receptionist robot that notices people and turns to look at them. A camera in its forehead finds faces with YuNet and keeps their IDs with an IoU tracker, at about 30 frames per second on a Jetson Orin Nano.</p>
-          <p>A PPO policy trained in a MuJoCo twin drives the three neck servos: pan, tilt and roll. The twin comes from the same CAD model you can turn here, exported from Fusion 360 to URDF.</p>
+          <div class="ttl"><span class="bub">C</span><h3>RL motion control for a social robot</h3></div>
+          <p class="sub">Engineering thesis · RL + multi-agent · May 2026</p>
+          <p>A receptionist robot needs to notice visitors and turn to face them with smooth, natural motion. Its 3-DOF neck is driven by a PPO policy trained in a MuJoCo model of the robot, in place of PID position control.</p>
+          <p>A multi-agent system on ROS 2 runs perception, a state machine and motion on a Jetson Orin Nano, with reasoning in the cloud.</p>
           <p class="kicker">Notes</p>
           <ol class="notes">
-            <li>Fast reflexes on the robot, slow reasoning in the cloud: perception, a state machine and motion run on ROS 2 on the Jetson.</li>
+            <li>YuNet face detection and an IoU tracker, at about 30&nbsp;fps.</li>
             <li>The policy is exported to ONNX and runs on the Jetson's CPU.</li>
             <li>The shell is 3D-printed PLA: 345&nbsp;mm tall, 1.5&nbsp;kg.</li>
           </ol>
