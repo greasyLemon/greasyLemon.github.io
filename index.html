@@ -11,30 +11,39 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 30'%3E%3Cellipse cx='16' cy='17' rx='13' ry='9.5' transform='rotate(-25 16 17)' fill='%23f2c230' stroke='%231d1a16' stroke-width='2'/%3E%3Cpath d='M27 8q6-8 12-3q-5 6-12 3z' fill='%233f7a3a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--paper:#e9dfca;--paper2:#f6efe1;--card:rgba(247,241,228,.88);--ink:#1d1a16;--mute:#6b6052;--line:rgba(29,26,22,.25);--blue:#1f3fd1;--orange:#ff5b1f;--lemon:#f2c230;--leaf:#3f7a3a;
+:root{color-scheme:light;--mat:#2f8d76;--gx:clamp(10px,2.4vw,48px);--gy:clamp(10px,1.8vw,30px);--paper:#e9dfca;--paper2:#f6efe1;--card:rgba(247,241,228,.88);--ink:#1d1a16;--mute:#6b6052;--line:rgba(29,26,22,.25);--blue:#1f3fd1;--orange:#ff5b1f;--lemon:#f2c230;--leaf:#3f7a3a;
   --sans:"Archivo",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace;--hand:"Caveat","Segoe Print",cursive}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:96px;background-color:var(--paper);
+html{scroll-behavior:smooth;scroll-padding-top:16px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .3 0 0 0 0 .23 0 0 0 0 .14 0 0 0 .5 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>") 0 0/240px 240px,linear-gradient(rgba(255,255,255,.5) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,rgba(255,255,255,.5) 1px,transparent 1px) 0 0/32px 32px,var(--mat)}
+#desk,#keys{position:fixed;left:0;top:0;width:100%;z-index:-2;pointer-events:none;opacity:0;transition:opacity .8s;will-change:transform}
+#desk.on,#keys.on{opacity:1}
+/* the desk is drawn once, taller than the window, and slides 600 px over the whole scroll: no redraw while scrolling */
+@keyframes desk-slide{to{transform:translateY(-600px)}}
+@supports (animation-timeline:scroll()){#desk,#keys{animation:desk-slide linear both;animation-timeline:scroll(root block)}}
+/* the whole site is one drawing sheet lying on a desk: the sides of a wide screen are desk, not empty paper */
+.page{position:relative;width:min(1440px,calc(100% - 2 * var(--gx)));margin:var(--gy) auto;background-color:var(--paper);
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .3 0 0 0 0 .23 0 0 0 0 .14 0 0 0 .5 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"),
     linear-gradient(rgba(31,63,209,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(31,63,209,.12) 1px,transparent 1px),
     linear-gradient(rgba(31,63,209,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(31,63,209,.05) 1px,transparent 1px);
-  background-size:240px 240px,50px 50px,50px 50px,10px 10px,10px 10px}
+  background-size:240px 240px,50px 50px,50px 50px,10px 10px,10px 10px;
+  box-shadow:0 0 0 1px rgba(0,0,0,.22),0 2px 3px rgba(0,0,0,.25),0 22px 48px -12px rgba(0,0,0,.55),0 60px 110px -40px rgba(0,0,0,.5)}
+@media(max-width:700px){.page{width:100%;margin:0;box-shadow:none}}
 body{margin:0;color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 35%,transparent 55%,rgba(90,67,32,.18))}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 35%,transparent 50%,rgba(0,0,0,.32))}
 ::selection{background:var(--blue);color:#fff}
 a{color:inherit}
 img,svg,canvas{display:block;max-width:100%}
 h1,h2,h3{margin:0;line-height:1.02;font-weight:900}
 p{margin:0}
 code{font:14px var(--mono);background:rgba(31,63,209,.08);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
-.band{padding-block:clamp(48px,7vw,104px);padding-inline:max(5vw,24px)}
+.band{padding-block:clamp(48px,7vw,104px);padding-inline:clamp(24px,4.6vw,72px)}
 .wrap{max-width:1240px;margin:0 auto}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 
 /* drawing frame + crosshair */
-.frame{position:fixed;inset:8px;border:1.5px solid var(--ink);pointer-events:none;z-index:50}
+.frame{position:absolute;inset:8px;border:1.5px solid var(--ink);pointer-events:none;z-index:50}
 .frame::after{content:"";position:absolute;inset:4px;border:.6px solid var(--ink);opacity:.6}
 @media(max-width:600px){.frame{inset:5px}.frame::after{display:none}}
 #xh{position:fixed;inset:0;pointer-events:none;z-index:45;opacity:0;transition:opacity .2s}
@@ -43,7 +52,7 @@ code{font:14px var(--mono);background:rgba(31,63,209,.08);padding:1px 5px;border
 #xh .l{position:absolute;left:0;top:0;font:13px var(--mono);background:var(--paper2);border:1px solid var(--ink);padding:1px 6px;white-space:nowrap}
 
 /* nav */
-nav{position:sticky;top:14px;z-index:40;margin:14px max(2vw,14px) 0;background:rgba(240,232,214,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1.5px solid var(--ink)}
+nav{position:relative;z-index:40;margin:16px clamp(14px,1.8vw,26px) 0;scroll-margin-top:80px;background:rgba(240,232,214,.96);border:1.5px solid var(--ink)}
 nav .row{display:flex;align-items:center;gap:12px;padding:6px 8px 6px 14px}
 .logo{display:flex;align-items:center;gap:9px;text-decoration:none;font:700 16px var(--mono);margin-inline-end:auto;min-height:44px}
 .logo svg{width:30px;height:30px;transition:transform .4s}
@@ -55,6 +64,8 @@ nav .links a:hover{background:var(--ink);color:var(--paper2)}
 .ruler{position:relative;height:10px;border-top:1px solid var(--ink);
   background:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 10px) top/100% 4px no-repeat,repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 50px) top/100% 8px no-repeat}
 .ruler i{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--orange);transform-origin:left;transform:scaleX(0)}
+@keyframes prog{to{transform:scaleX(1)}}
+@supports (animation-timeline:scroll()){.ruler i{animation:prog linear both;animation-timeline:scroll(root block)}}
 
 /* buttons */
 .btns{display:flex;flex-wrap:wrap;gap:16px;margin-top:30px}
@@ -210,9 +221,9 @@ td:first-child{font:700 14px var(--mono);width:3.2em}
 tr:hover td{background:rgba(31,63,209,.06)}
 
 /* contribution graph */
-.cal{position:relative;padding:20px 20px 0;border:1.6px solid var(--ink);background:var(--card)}
+.cal{position:relative;padding:16px 20px 0;border:1.6px solid var(--ink);background:var(--card)}
 .cscroll{container-type:inline-size;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
-.years{--cg:3px;--cs:clamp(10px, calc((100cqw - 36px) / 53 - var(--cg)), 17px);display:grid;gap:22px;width:max-content}
+.years{--cg:3px;--cs:clamp(10px, min(calc((100cqw - 36px) / 53 - var(--cg)), calc((100svh - 530px) / 21)), 17px);display:grid;gap:16px;width:max-content;margin-inline:auto}
 .yh{position:sticky;left:0;width:fit-content;margin:0 0 4px 36px;font:13px var(--mono);color:var(--mute)}
 .yh b{margin-right:8px;font:700 15px var(--mono);color:var(--ink)}
 .yg{display:grid;grid-template-columns:36px auto}
@@ -234,9 +245,10 @@ tr:hover td{background:rgba(31,63,209,.06)}
 .lg{display:inline-flex;align-items:center;gap:4px}
 .lg .c{--cs:12px}
 .ctip{position:absolute;z-index:3;padding:4px 9px;transform:translate(-50%,calc(-100% - 8px));background:var(--ink);color:var(--paper2);font:12.5px var(--mono);white-space:nowrap;pointer-events:none}
-.anim .days .c{transition:opacity .35s,transform .35s cubic-bezier(.3,1.6,.5,1);transition-delay:calc(var(--w, 0) * 14ms)}
-.anim .cal:not(.in) .days .c{opacity:0;transform:scale(.3)}
-@media(prefers-reduced-motion:reduce){.anim .cal .days .c{opacity:1;transform:none;transition:none}}
+.dg{position:relative}
+.cpop{position:absolute;pointer-events:none}
+.anim .days:not(.shown){opacity:0}   /* the pop-in plays on a canvas (see the script), then the real cells show */
+@media(prefers-reduced-motion:reduce){.anim .days{opacity:1}}
 @media(max-width:700px){.cal{padding:14px 12px 0}.cfoot{margin:12px -12px 0;padding:10px 12px}.wd{display:none}.yg{grid-template-columns:auto}.yh,.cnote{margin-left:0}}
 
 /* footer */
@@ -334,10 +346,58 @@ footer{padding-bottom:40px}
 .cmp td:first-child{width:auto;font:15px var(--sans)}
 .cmp td:not(:first-child){font:14px var(--mono);font-variant-numeric:tabular-nums}
 
+/* big screens: use the width, keep each sheet inside one screen */
+.wrap{max-width:1560px}
+.band{padding-block:clamp(44px,5vw,80px)}
+.sec{margin-bottom:clamp(24px,3vw,36px)}
+.sheet{padding:clamp(22px,min(2.6vw,3.6svh),40px);margin-bottom:28px}
+.tblock{margin-top:24px}
+#scene{height:clamp(300px,min(42vw,calc(100svh - 380px)),560px)}
+#robot{height:clamp(380px,min(44vw,calc(100svh - 460px)),560px)}
+@media(min-width:961px){.hero{display:flex;flex-direction:column;justify-content:center;min-height:calc(100svh - 84px - var(--gy));padding-block:24px 40px}.hero>.wrap{width:100%}}
+@media(min-width:1400px){h1{font-size:clamp(96px,6.2vw,118px)}}
+/* two-column sheets: the title block moves up beside the text column instead of taking its own row */
+@media(min-width:1001px){
+  .sheet{--cols:minmax(0,1fr) minmax(0,1fr);display:grid;grid-template-columns:var(--cols);grid-template-rows:auto 1fr;column-gap:clamp(28px,4vw,64px)}
+  #robot-sheet{--cols:minmax(0,.9fr) minmax(0,1.1fr)}
+  .smain,.rgrid{display:contents}
+  .smain>:first-child,.rgrid>:first-child{grid-column:1;grid-row:1/3}
+  .smain>:last-child,.rgrid>:last-child{grid-column:2;grid-row:1}
+  .sheet>.tblock{grid-column:2;grid-row:2;align-self:end}
+}
+/* sticky stack: on wide screens every sheet pins at the same height under the nav and the next one slides over it */
+.shade,.snap-pt{display:none}
+@media(min-width:1001px){
+  #work .sec{display:flex;align-items:center;gap:28px;margin-bottom:14px}
+  #work .sec h2{flex:none}
+  #work .sec .dim{flex:1;margin-top:6px}
+  html.fits #work .sec{position:sticky;top:16px}   /* pinned only when every sheet fits under it */
+  .stack{position:relative;display:flow-root}   /* keeps the last sheet's bottom margin inside, so no pinned sheet gets pushed up */
+  .stack>.sheet{position:sticky;top:var(--st,90px);background:linear-gradient(var(--card),var(--card)) var(--paper);transform-origin:50% 0;will-change:transform;
+    box-shadow:inset 0 0 0 6px var(--card),inset 0 0 0 7px var(--line),10px 10px 0 rgba(29,26,22,.1),0 -16px 34px -22px rgba(29,26,22,.55)}
+  .stack>.sheet.under{visibility:hidden}
+  .shade{display:block;position:absolute;inset:-1.6px;z-index:9;background:var(--ink);opacity:0;pointer-events:none}
+  /* a sheet shrinks and darkens while the next one slides over it. The script only works out at which scroll
+     offsets that happens (--r0 to --r1); the compositor plays it, so scrolling never waits on the main thread
+     and the sheet is never repainted */
+  @supports (animation-timeline:scroll()){
+    .stack>.sheet.push{animation:sheet-push linear both;animation-timeline:scroll(root block);animation-range:var(--r0) var(--r1)}
+    .stack>.sheet.push>.shade{animation:shade-in linear both;animation-timeline:scroll(root block);animation-range:var(--r0) var(--r1)}
+  }
+  @supports not (animation-timeline:scroll()){.shade{will-change:opacity}}
+  @media(prefers-reduced-motion:reduce){.stack>.sheet.push{animation:none}}
+  .snap-pt{display:block;position:absolute;left:0;width:1px;height:1px;pointer-events:none;scroll-margin-top:var(--sm,0px)}
+}
+@keyframes sheet-push{to{transform:scale(.95)}}
+@keyframes shade-in{to{opacity:.12}}
+/* one wheel step = one screen: top of page, each sheet, FIRE, uni, activity, footer */
+html.snapping{scroll-snap-type:y mandatory}
+html.snapping :is(nav,.snap-pt,.reserved,#uni>.wrap,#activity>.wrap,#contact>.wrap){scroll-snap-align:start}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<div class="page">
 <div class="frame" aria-hidden="true"></div>
 <div id="xh" aria-hidden="true"><div class="h"></div><div class="v"></div><div class="l"></div></div>
 
@@ -348,7 +408,7 @@ footer{padding-bottom:40px}
       greasyLemon
     </a>
     <div class="links">
-      <a href="#work">Work</a><a href="#robot-sheet">Robot</a><a href="#uni">Uni</a><a href="#activity">Activity</a>
+      <a href="#work">Work</a><a href="#uni">Uni</a><a href="#activity">Activity</a>
       <a class="gh" href="https://github.com/greasyLemon">GitHub ↗</a>
     </div>
   </div>
@@ -396,6 +456,7 @@ footer{padding-bottom:40px}
       <div class="dim" aria-hidden="true"><b></b><span>—</span><em></em></div>
     </header>
 
+    <div class="stack">
     <article class="sheet">
       <div class="smain">
         <div class="body">
@@ -504,6 +565,7 @@ footer{padding-bottom:40px}
       </div>
       <div class="tblock"><div><span>Venue</span><b>STAIS 2026</b></div><div><span>Status</span><b>Accepted</b></div><div><span>Data</span><b>SuctionNet-1B</b></div><div><span>Repo</span><b>coming soon</b></div></div>
     </article>
+    </div>
 
     <article class="reserved">
       <span class="bub">E</span>
@@ -639,8 +701,9 @@ footer{padding-bottom:40px}
       <div><dt>Last commit</dt><dd id="lastc">e5fa154</dd></div><div><dt>Date</dt><dd>2026</dd></div>
     </dl>
   </div>
-  <p class="colophon">Drawn in plain HTML and CSS, one canvas, and three.js for the robot. No frameworks were harmed.</p>
+  <p class="colophon">Drawn in plain HTML and CSS, with three.js for the robot and for my desk underneath (go on, type something). No frameworks were harmed.</p>
 </footer>
+</div>
 
 <script>
 {
@@ -665,14 +728,17 @@ const CAL = {"since":2022,"years":[{"year":2026,"start":"2026-01-01","counts":[0
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const fmt = d => `${d.getUTCDate()} ${MON[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
 const plural = n => `${n} contribution${n === 1 ? '' : 's'}`;
-let best = null;
+let best = null, built = false;
+const sc = $('cscroll'), cal = $('cal'), tip = $('ctip');
+function build() {
+if (built) return; built = true;
 $('years').innerHTML = CAL.years.map(y => {
   const s = new Date(y.start + 'T00:00:00Z'), off = s.getUTCDay();          /* rows run Sunday to Saturday */
   const day = i => new Date(s.getTime() + i * 864e5), col = i => Math.floor((i + off) / 7);
   let cells = '<i class="c p"></i>'.repeat(off), mo = '';
   y.counts.forEach((n, i) => {
     if (n && (!best || n > best.n)) best = {n, id: `cd${y.year}-${i}`, d: day(i)};
-    cells += `<i class="c l${y.levels[i]}" id="cd${y.year}-${i}" style="--w:${col(i)}" data-t="${n ? plural(n) : 'No contributions'} · ${fmt(day(i))}"></i>`;
+    cells += `<i class="c l${y.levels[i]}" id="cd${y.year}-${i}" data-t="${n ? plural(n) : 'No contributions'} · ${fmt(day(i))}"></i>`;
   });
   for (let m = 0; m < 12; m++) {
     const i = Math.round((Date.UTC(y.year, m, 1) - s) / 864e5);
@@ -680,16 +746,19 @@ $('years').innerHTML = CAL.years.map(y => {
   }
   const total = y.counts.reduce((a, b) => a + b, 0);
   return `<div class="yr"><p class="yh"><b>${y.year}</b>${plural(total)}</p><div class="yg"><div class="wd" aria-hidden="true"><span>Mon</span><span>Wed</span><span>Fri</span></div>` +
-    `<div><div class="mo" aria-hidden="true">${mo}</div><div class="days" aria-hidden="true">${cells}</div></div></div></div>`;
+    `<div class="dg"><div class="mo" aria-hidden="true">${mo}</div><div class="days" aria-hidden="true">${cells}</div></div></div></div>`;
 }).join('');
 $('since').textContent = CAL.since;
 if (best) { $(best.id).classList.add('best'); $('cnote').innerHTML = `Busiest day: <b>${fmt(best.d)}</b>, ${plural(best.n)}.`; }
 
 /* newest months first on narrow screens, like GitHub */
-const sc = $('cscroll'); sc.scrollLeft = sc.scrollWidth;
+sc.scrollLeft = sc.scrollWidth;
+}
+const nearIO = new IntersectionObserver(es => { if (es[0].isIntersecting) { nearIO.disconnect(); build(); } }, {rootMargin: '1200px 0px'});
+nearIO.observe(cal);
+(window.requestIdleCallback || (fn => setTimeout(fn, 600)))(build, {timeout: 1500});
 
 /* one floating label instead of a thousand title attributes */
-const cal = $('cal'), tip = $('ctip');
 $('years').addEventListener('pointerover', e => {
   const c = e.target.closest('.c[data-t]'); if (!c) return;
   const r = c.getBoundingClientRect(), R = cal.getBoundingClientRect();
@@ -699,7 +768,62 @@ $('years').addEventListener('pointerover', e => {
 });
 $('years').addEventListener('pointerleave', () => { tip.hidden = true; });
 sc.addEventListener('scroll', () => { tip.hidden = true; }, {passive: true});
-new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { cal.classList.add('in'); o.disconnect(); } }, {threshold: .25}).observe(cal);
+/* the cells pop in week by week. As CSS transitions that was 2,198 animations, each cell on its own compositor
+   layer (a 160 ms style pass, then 15-25 ms every frame); one canvas per year draws the same pop, then the
+   real cells take over in the frame it ends */
+const bez = (x1, y1, x2, y2) => {
+  const xs = [], ys = [];
+  for (let i = 0; i <= 64; i++) { const t = i / 64, m = 1 - t; xs.push(3 * m * m * t * x1 + 3 * m * t * t * x2 + t * t * t); ys.push(3 * m * m * t * y1 + 3 * m * t * t * y2 + t * t * t); }
+  return u => { if (u <= 0) return 0; if (u >= 1) return 1; let i = 1; while (xs[i] < u) i++; return ys[i - 1] + (ys[i] - ys[i - 1]) * (u - xs[i - 1]) / (xs[i] - xs[i - 1]); };
+};
+const fade = bez(.25, .1, .25, 1), pop = bez(.3, 1.6, .5, 1);   // the CSS 'ease' and the overshoot the cells used
+function reveal() {
+  build();
+  const show = () => cal.querySelectorAll('.days').forEach(d => d.classList.add('shown'));
+  if (!document.documentElement.classList.contains('anim') || matchMedia('(prefers-reduced-motion: reduce)').matches) { show(); return; }
+  const dpr = Math.min(2, devicePixelRatio || 1), looks = new Map(), plays = [], P = 4;   // P: room for the best day's outline
+  // every look (level, best day) is drawn once at full size; the pop scales those sprites, as the CSS transform scaled the cells
+  const sprite = (c, z) => {
+    if (looks.has(c.className)) return looks.get(c.className);
+    const cs = getComputedStyle(c), S = z + 2 * P, sc = document.createElement('canvas'), g = sc.getContext('2d');
+    sc.width = sc.height = Math.ceil(S * dpr); g.scale(dpr, dpr);
+    g.beginPath(); g.roundRect(P, P, z, z, 2); g.fillStyle = cs.backgroundColor; g.fill();
+    if (cs.boxShadow !== 'none') { g.beginPath(); g.roundRect(P + .5, P + .5, z - 1, z - 1, 1.5); g.strokeStyle = 'rgba(29,26,22,.14)'; g.lineWidth = 1; g.stroke(); }
+    if (c.classList.contains('best')) { g.beginPath(); g.roundRect(P - 2, P - 2, z + 4, z + 4, 4); g.strokeStyle = cs.outlineColor; g.lineWidth = 2; g.stroke(); }
+    looks.set(c.className, sc); return sc;
+  };
+  let end = 0;
+  for (const d of cal.querySelectorAll('.days')) {
+    const R = d.getBoundingClientRect(), cv = document.createElement('canvas'), cols = [];
+    cv.className = 'cpop'; cv.setAttribute('aria-hidden', 'true');
+    cv.width = Math.ceil((R.width + 2 * P) * dpr); cv.height = Math.ceil((R.height + 2 * P) * dpr);
+    Object.assign(cv.style, { left: d.offsetLeft - P + 'px', top: d.offsetTop - P + 'px', width: R.width + 2 * P + 'px', height: R.height + 2 * P + 'px' });
+    for (let j = 0; j < d.children.length; j++) {
+      const c = d.children[j]; if (c.classList.contains('p')) continue;
+      const r = c.getBoundingClientRect(), w = j / 7 | 0;   // rows run Sunday to Saturday, so 7 cells per week column
+      (cols[w] = cols[w] || []).push([r.left - R.left + r.width / 2, r.top - R.top + r.height / 2, sprite(c, r.width), r.width / 2 + P]);
+      end = Math.max(end, w * 14 + 350);
+    }
+    d.parentElement.append(cv);
+    plays.push({ g: cv.getContext('2d'), w: R.width, h: R.height, cols });
+  }
+  const t0 = performance.now();
+  const draw = now => {
+    const t = now - t0;
+    if (t >= end) { show(); for (const p of plays) p.g.canvas.remove(); return; }
+    for (const { g, w: W, h: H, cols } of plays) {
+      g.setTransform(dpr, 0, 0, dpr, P * dpr, P * dpr); g.clearRect(-P, -P, W + 2 * P, H + 2 * P);
+      cols.forEach((cells, w) => {
+        const u = (t - w * 14) / 350; if (u <= 0) return;
+        const s = .3 + .7 * pop(u); g.globalAlpha = fade(u);
+        for (const [x, y, sp, hs] of cells) g.drawImage(sp, x - hs * s, y - hs * s, 2 * hs * s, 2 * hs * s);
+      });
+    }
+    requestAnimationFrame(draw);
+  };
+  requestAnimationFrame(draw);
+}
+new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); reveal(); } }, {threshold: .25}).observe(cal);
 }
 
 /* ---------- footer: copy email / phone ---------- */
@@ -739,22 +863,129 @@ seen.observe(wipe); seen.observe(document.querySelector('.mets')); seen.observe(
 const dimRO = new ResizeObserver(es => es.forEach(e => { e.target.querySelector('span').textContent = (e.contentRect.width * 25.4 / 96).toFixed(1) + ' mm'; }));
 document.querySelectorAll('.dim').forEach(d => dimRO.observe(d));
 
+/* ---------- sticky sheet stack + snap ---------- */
+{
+  const root = document.documentElement, stack = document.querySelector('.stack'), sec = document.querySelector('#work .sec'), fire = document.querySelector('.reserved');
+  const G = 16;   // gap above the pinned heading, same as the heading's sticky top
+  const sheets = [...stack.children], wide = matchMedia('(min-width:1001px)');
+  const mk = (host, cls) => { const e = document.createElement('i'); e.className = cls; e.setAttribute('aria-hidden', 'true'); return host.appendChild(e); };
+  const shades = sheets.map(s => mk(s, 'shade'));
+  const SDA = CSS.supports('animation-timeline: scroll()');   // scroll-driven animations: the compositor scales and shades
+  let marks = [], tops = [], hs = [], ps = [], rng = [], raf = 0;
+  const tick = () => {
+    raf = 0;
+    const on = wide.matches, y = scrollY;   // where each sheet is comes from layout(), so scrolling never reads layout
+    for (let i = 0; i < sheets.length - 1; i++) {
+      // 0 while the next sheet is below this one, 1 once it sits on top of it
+      const r = rng[i], p = on && r ? Math.min(1, Math.max(0, (y - r[0]) / (r[1] - r[0]))) : 0;
+      if (p === ps[i]) continue;
+      ps[i] = p;
+      const s = sheets[i];
+      if (!SDA) { s.style.transform = p && !reduce ? `scale(${(1 - p * .05).toFixed(4)})` : ''; shades[i].style.opacity = (p * .12).toFixed(3); }
+      const under = p > .995 && hs[i] * .95 <= hs[i + 1] + 1;   // fully covered: stop painting it
+      if (under !== s.classList.contains('under')) { s.classList.toggle('under', under); s.dispatchEvent(new CustomEvent('cover', { detail: under })); }
+    }
+  };
+  const layout = () => {
+    const gap = parseFloat(getComputedStyle(sheets[0]).marginBottom) || 0;
+    hs = sheets.map(s => s.offsetHeight);
+    // the "Featured work" heading pins at the top and the sheets pin right under it, when they all fit there;
+    // on shorter screens the heading scrolls with the page and only the first stop shows it above the first sheet
+    const head = wide.matches ? Math.round(sec.offsetHeight + parseFloat(getComputedStyle(sec).marginBottom)) : 0;
+    const fits = wide.matches && hs.every(h => h <= innerHeight - G - head - 8);
+    const hd = fits ? head : 0;
+    root.classList.toggle('fits', fits);
+    const T = G + hd, avail = innerHeight - T - 8;
+    // every sheet pins at T; one taller than the screen pins by its bottom edge instead, so all of it can be read
+    tops = hs.map(h => Math.min(T, innerHeight - h - 8));
+    sheets.forEach((s, i) => s.style.setProperty('--st', tops[i] + 'px'));
+    // sheet i+1 starts covering sheet i when its top reaches sheet i's pinned bottom, and is done when it pins itself.
+    // Sticky boxes keep their place in the flow, so both are fixed scroll offsets
+    const top0 = stack.getBoundingClientRect().top + scrollY; let off = 0; rng = [];
+    hs.forEach((h, i) => { if (i) { const a = top0 + off - tops[i - 1] - hs[i - 1]; rng[i - 1] = [a, Math.max(a + 1, top0 + off - tops[i])]; } off += h + gap; });
+    sheets.forEach((s, i) => {
+      const r = wide.matches && rng[i]; s.classList.toggle('push', !!r);
+      if (r) { s.style.setProperty('--r0', r[0] + 'px'); s.style.setProperty('--r1', r[1] + 'px'); }
+    });
+    // snap points: sheet top at T, plus its pinned position when the sheet is taller than the screen
+    const ys = []; let y = 0;
+    hs.forEach(h => { ys.push(y); if (h > avail) ys.push(y + h - avail); y += h + gap; });
+    marks.forEach(m => m.remove()); marks = ys.map(v => { const m = mk(stack, 'snap-pt'); m.style.top = v + 'px'; return m; });
+    if (!fits && head) marks[0].style.scrollMarginTop = head + 'px';   // first stop: heading above the first sheet
+    root.style.scrollPaddingTop = G + 'px';
+    stack.style.setProperty('--sm', hd + 'px');        // sheet stops land under the heading
+    fire.style.scrollMarginTop = hd ? hd + 'px' : '';  // and so does FIRE
+    fire.style.marginTop = hd ? T + 'px' : '';         // room for the last sheet to leave the screen before FIRE stops
+    root.classList.toggle('snapping', wide.matches && innerHeight >= 600 && hs.every(h => h < avail * 1.9));
+    ps = []; tick();
+  };
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
+  addEventListener('resize', layout); wide.addEventListener('change', layout);
+  new ResizeObserver(layout).observe(document.querySelector('.page'));   // anything above the stack moving it moves the offsets
+  // a pinned sheet reports where it is pinned, not where it sits in the page, so in-page links measure it unpinned
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]'), el = a && document.getElementById(a.hash.slice(1));
+    if (!el || el.parentElement !== stack || !wide.matches) return;
+    e.preventDefault();
+    el.style.position = 'static';
+    const y = el.getBoundingClientRect().top + scrollY;
+    el.style.position = '';
+    scrollTo({ top: y - tops[sheets.indexOf(el)], behavior: reduce ? 'auto' : 'smooth' });
+    history.pushState(null, '', a.hash);
+  });
+  layout();
+
+  // one wheel gesture = one stop. CSS snapping alone picks the *nearest* stop for touchpads and smooth-scrolling
+  // mice, so a short flick would spring back; here every gesture moves exactly one stop in its direction.
+  const SNAP = 'nav,.snap-pt,.reserved,#uni>.wrap,#activity>.wrap,#contact>.wrap';
+  const areas = () => {
+    const T = parseFloat(root.style.scrollPaddingTop) || 0, max = root.scrollHeight - innerHeight;
+    return [...document.querySelectorAll(SNAP)].map(el => {
+      const r = el.getBoundingClientRect(), sm = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+      return { s: Math.max(0, Math.min(max, Math.round(r.top + scrollY - T - sm))), top: r.top + scrollY - sm, bottom: r.bottom + scrollY };
+    }).sort((p, q) => p.s - q.s);
+  };
+  let busy = false, lastDir = 0, quiet = 0;
+  addEventListener('wheel', e => {
+    if (!root.classList.contains('snapping') || e.ctrlKey || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+    const dir = Math.sign(e.deltaY), y = scrollY, T = parseFloat(root.style.scrollPaddingTop) || 0;
+    clearTimeout(quiet); quiet = setTimeout(() => { busy = false; }, 180);   // a gesture ends after 180 ms without wheel events
+    if (busy && dir === lastDir) { e.preventDefault(); return; }
+    const as = areas();
+    // inside a block taller than the screen (small screens): scroll it normally until its edge
+    if (as.some(a => a.top < y + T - 4 && a.bottom > y + innerHeight + 4) ||
+        as.some(a => dir > 0 ? a.s <= y + 2 && a.bottom > y + innerHeight + 4 : a.top < y + T - 4 && a.s < y - 2 && a.bottom >= y + innerHeight - 4)) { busy = false; return; }
+    const pts = as.map(a => a.s);
+    const to = dir > 0 ? pts.find(p => p > y + 2) : pts.reverse().find(p => p < y - 2);
+    e.preventDefault();
+    busy = true; lastDir = dir;
+    if (to != null) scrollTo({ top: to, behavior: reduce ? 'auto' : 'smooth' });
+  }, { passive: false });
+}
+
 /* ---------- scroll ruler ---------- */
-const prog = $('prog');
-const onScroll = () => { const m = document.documentElement.scrollHeight - innerHeight; prog.style.transform = `scaleX(${m > 0 ? Math.min(1, scrollY / m) : 0})`; };
-addEventListener('scroll', onScroll, { passive: true }); onScroll();
+if (!CSS.supports('animation-timeline: scroll()')) {   // elsewhere CSS fills it from the scroll position
+  const prog = $('prog'); let m = 1;
+  const onScroll = () => { prog.style.transform = `scaleX(${m > 0 ? Math.min(1, scrollY / m) : 0})`; };
+  const measure = () => { m = document.documentElement.scrollHeight - innerHeight; onScroll(); };   // never measured while scrolling
+  addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', measure); new ResizeObserver(measure).observe(document.body); measure();
+}
 
 /* ---------- CAD crosshair ---------- */
 if (fine) {
-  const xh = $('xh'), h = xh.querySelector('.h'), v = xh.querySelector('.v'), lab = xh.querySelector('.l');
+  const xh = $('xh'), h = xh.querySelector('.h'), v = xh.querySelector('.v'), lab = xh.querySelector('.l'), page = document.querySelector('.page');
+  let pl = 0, pr = innerWidth, pt = 0, xon = false;
+  const measure = () => { pl = page.offsetLeft; pr = pl + page.offsetWidth; pt = page.offsetTop; h.style.left = pl + 'px'; h.style.right = (document.documentElement.clientWidth - pr) + 'px'; };   // fixed boxes end at the scrollbar, not at innerWidth
+  measure(); addEventListener('resize', measure);
   addEventListener('pointermove', e => {
-    xh.style.opacity = 1;
+    const on = e.clientX >= pl && e.clientX <= pr;   // the desk around the sheet gets no crosshair
+    if (on !== xon) { xon = on; xh.style.opacity = on ? 1 : 0; } if (!on) return;
     h.style.transform = `translateY(${e.clientY}px)`; v.style.transform = `translateX(${e.clientX}px)`;
-    const right = e.clientX > innerWidth - 190;
+    const right = e.clientX > pr - 190;
     lab.style.transform = `translate(${e.clientX + (right ? -170 : 14)}px, ${e.clientY + 14}px)`;
-    lab.textContent = `x ${(e.clientX * 25.4 / 96).toFixed(1)}  y ${((e.clientY + scrollY) * 25.4 / 96).toFixed(1)} mm`;
+    lab.textContent = `x ${((e.clientX - pl) * 25.4 / 96).toFixed(1)}  y ${((e.clientY + scrollY - pt) * 25.4 / 96).toFixed(1)} mm`;
   }, { passive: true });
-  document.documentElement.addEventListener('mouseleave', () => { xh.style.opacity = 0; });
+  document.documentElement.addEventListener('mouseleave', () => { xon = false; xh.style.opacity = 0; });
 }
 
 /* ---------- Detail A: live pose canvas ---------- */
@@ -835,7 +1066,7 @@ function leader(a, tx, ty, text, right) {
   ctx.textAlign = right ? 'right' : 'left'; ctx.fillText(text, tx, ty);
 }
 
-const out = [0, 1, 2, 3, 4, 5].map(i => $('r' + i)), stEl = $('st');
+const out = [0, 1, 2, 3, 4, 5].map(i => $('r' + i)), stEl = $('st'), shown = [];
 function frame(now) {
   const dt = Math.min(64, now - st.lt); st.lt = now;
   const t = reduce ? 1e6 : now - st.t0;
@@ -875,7 +1106,7 @@ function frame(now) {
   for (let x = -BL + off - .4; x <= BL + .01; x += .4) { const a = P([x, -BW, 0]), b = P([x, BW, 0]); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); }
   ctx.globalAlpha = .22; ctx.lineWidth = 1; ctx.strokeStyle = K.ink; ctx.stroke();
   ctx.globalAlpha = .6; ctx.fillStyle = K.blue;
-  for (const [x, y] of inl) { const xx = ((x + BL + st.run) % (2 * BL)) - BL, p = P([xx, y, 0]); ctx.beginPath(); ctx.arc(p[0], p[1], 1.4, 0, 7); ctx.fill(); }
+  ctx.beginPath(); for (const [x, y] of inl) { const xx = ((x + BL + st.run) % (2 * BL)) - BL, p = P([xx, y, 0]); ctx.moveTo(p[0] + 1.4, p[1]); ctx.arc(p[0], p[1], 1.4, 0, 7); } ctx.fill();
   ctx.restore();
   poly(top); ctx.lineWidth = 1.6; ctx.strokeStyle = K.ink; ctx.stroke();
   for (const ex of [-(BL - .11), BL - .11]) {
@@ -904,7 +1135,7 @@ function frame(now) {
   // depth points
   ctx.fillStyle = K.ink; ctx.globalAlpha = .75;
   const nd = Math.floor(cloud.length * aD);
-  for (let i = 0; i < nd; i++) { const [x, y, jx, jy] = cloud[i], p = B(x, y, H); ctx.beginPath(); ctx.arc(p[0] + jx, p[1] + jy, 1.3, 0, 7); ctx.fill(); }
+  ctx.beginPath(); for (let i = 0; i < nd; i++) { const [x, y, jx, jy] = cloud[i], p = B(x, y, H); ctx.moveTo(p[0] + jx + 1.3, p[1] + jy); ctx.arc(p[0] + jx, p[1] + jy, 1.3, 0, 7); } ctx.fill();
   ctx.globalAlpha = 1;
   // mask + box
   const sil = hull(BOXV.map(v => B(...v)));
@@ -946,8 +1177,8 @@ function frame(now) {
     const R = R0.map(r => [0, 1, 2].map(j => r[0] * Rz[0][j] + r[1] * Rz[1][j] + r[2] * Rz[2][j]));
     const ang = Math.acos(c01(((R[0][0] + R[1][1] + R[2][2]) - 1) / 2 * .5 + .5) * 2 - 1), s2 = 2 * Math.sin(ang);
     const rv = Math.abs(s2) > 1e-6 ? [(R[2][1] - R[1][2]) / s2 * ang, (R[0][2] - R[2][0]) / s2 * ang, (R[1][0] - R[0][1]) / s2 * ang] : [0, 0, 0];
-    [q[0] * k, -q[1] * k, (D - q[2]) * k, ...rv].forEach((v, i) => { out[i].textContent = (v >= 0 ? ' ' : '') + v.toFixed(3); });
-    stEl.textContent = active ? 'following you' : 'auto sweep';
+    [q[0] * k, -q[1] * k, (D - q[2]) * k, ...rv].forEach((v, i) => { const s = (v >= 0 ? ' ' : '') + v.toFixed(3); if (s !== shown[i]) out[i].textContent = shown[i] = s; });
+    const sl = active ? 'following you' : 'auto sweep'; if (sl !== shown[6]) stEl.textContent = shown[6] = sl;
   }
 }
 
@@ -959,8 +1190,10 @@ const onMove = e => {
 };
 (fine ? document.querySelector('.hero') : cv).addEventListener('pointermove', onMove, { passive: true });
 
-let raf = 0, vis = true;
-const loop = now => { frame(now); raf = vis ? requestAnimationFrame(loop) : 0; };
+let raf = 0, vis = true, scrollT = -1e9;
+// while the page scrolls the drawing holds still: the GPU is busy moving the page, and nobody reads a moving sketch
+addEventListener('scroll', () => { scrollT = performance.now(); }, { passive: true });
+const loop = now => { if (now - scrollT > 150) frame(now); raf = vis ? requestAnimationFrame(loop) : 0; };
 const io = new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis && !raf) raf = requestAnimationFrame(loop); });
 io.observe(cv);
 const ro = new ResizeObserver(fit); ro.observe(cv);
@@ -968,7 +1201,8 @@ fit();
 raf = requestAnimationFrame(loop);
 }
 </script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="application/json" id="rman">{"lo":[-109.7225,-106.395,0.0],"span":[220.0,197.1734,345.4178],"parts":[{"name":"base_link","group":"base","color":"shell","vOff":0,"vCount":16949,"nOff":101696,"iOff":152544,"iCount":89340,"eOff":331224,"eCount":4110,"u32":false},{"name":"lid_1","group":"base","color":"shell","vOff":339444,"vCount":8150,"nOff":388344,"iOff":412796,"iCount":31338,"eOff":475472,"eCount":4328,"u32":false},{"name":"waveshare_hat_v3_1","group":"base","color":"pcb","vOff":484128,"vCount":500,"nOff":487128,"iOff":488628,"iCount":1788,"eOff":492204,"eCount":408,"u32":false},{"name":"jetson_orin_v7_1","group":"base","color":"pcb","vOff":493020,"vCount":5856,"nOff":528156,"iOff":545724,"iCount":12969,"eOff":571664,"eCount":5808,"u32":false},{"name":"skeleton_1","group":"base","color":"frame","vOff":583280,"vCount":3032,"nOff":601472,"iOff":610568,"iCount":8736,"eOff":628040,"eCount":2864,"u32":false},{"name":"st3215_servo_v9__1__1","group":"base","color":"servo","vOff":633768,"vCount":3832,"nOff":656760,"iOff":668256,"iCount":11121,"eOff":690500,"eCount":3086,"u32":false},{"name":"respeaker_v4_1","group":"base","color":"pcb","vOff":696672,"vCount":404,"nOff":699096,"iOff":700308,"iCount":1464,"eOff":703236,"eCount":328,"u32":false},{"name":"pan_link_1","group":"pan","color":"frame","vOff":703892,"vCount":3035,"nOff":722104,"iOff":731212,"iCount":8487,"eOff":748188,"eCount":2228,"u32":false},{"name":"tilt_bearing_1","group":"pan","color":"frame","vOff":752644,"vCount":826,"nOff":757600,"iOff":760080,"iCount":2448,"eOff":764976,"eCount":826,"u32":false},{"name":"f625zz_bearing_v1_1","group":"pan","color":"metal","vOff":766628,"vCount":1087,"nOff":773152,"iOff":776416,"iCount":3276,"eOff":782968,"eCount":862,"u32":false},{"name":"st3215_servo_v9_1","group":"pan","color":"servo","vOff":784692,"vCount":3572,"nOff":806124,"iOff":816840,"iCount":10524,"eOff":837888,"eCount":2908,"u32":false},{"name":"tilt_link_1","group":"tilt","color":"frame","vOff":843704,"vCount":2704,"nOff":859928,"iOff":868040,"iCount":8307,"eOff":884656,"eCount":2544,"u32":false},{"name":"roll_bearing_1","group":"tilt","color":"frame","vOff":889744,"vCount":988,"nOff":895672,"iOff":898636,"iCount":2970,"eOff":904576,"eCount":980,"u32":false},{"name":"f625zz_bearing_v1__1__1","group":"tilt","color":"metal","vOff":906536,"vCount":1181,"nOff":913624,"iOff":917168,"iCount":2916,"eOff":923000,"eCount":942,"u32":false},{"name":"st3215_servo_v9__2__1","group":"tilt","color":"servo","vOff":924884,"vCount":3682,"nOff":946976,"iOff":958024,"iCount":10836,"eOff":979696,"eCount":2954,"u32":false},{"name":"head_front_1","group":"head","color":"shell","vOff":985604,"vCount":18695,"nOff":1097776,"iOff":1153864,"iCount":90780,"eOff":1335424,"eCount":5804,"u32":false},{"name":"head_back_1","group":"head","color":"shell","vOff":1347032,"vCount":13280,"nOff":1426712,"iOff":1466552,"iCount":73506,"eOff":1613564,"eCount":1830,"u32":false},{"name":"waveshare_display_v2_1","group":"head","color":"screen","vOff":1617224,"vCount":784,"nOff":1621928,"iOff":1624280,"iCount":2172,"eOff":1628624,"eCount":784,"u32":false,"bbox":[[-82.739,54.425,172.708],[82.161,65.095,296.926]]},{"name":"speaker_v2_1","group":"head","color":"servo","vOff":1630192,"vCount":264,"nOff":1631776,"iOff":1632568,"iCount":732,"eOff":1634032,"eCount":264,"u32":false},{"name":"camera_imx335_v2_1","group":"head","color":"servo","vOff":1634560,"vCount":3243,"nOff":1654020,"iOff":1663752,"iCount":8427,"eOff":1680608,"eCount":3102,"u32":false}],"v":"e2991ab30c"}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="module">
 /* Detail D: the thesis robot's CAD twin. Meshes come from the URDF (Fusion 360 export), packed by robot_mesh.py.
    Joint pivots and axes follow the corrected MuJoCo model (Robot.xml): pan -Z, tilt +X, roll +Y, in mm. */
@@ -977,20 +1211,26 @@ const cv = $('robot'), msg = $('rmsg'), stEl = $('rst'), svg = $('callouts'), vi
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 let booted = false;
-const bootIO = new IntersectionObserver(es => {
-  if (!es[0].isIntersecting || booted) return;
+const start = () => {
+  if (booted) return;
   booted = true; bootIO.disconnect();
   boot().catch(e => { console.error(e); msg.textContent = 'The 3D viewer could not start in this browser. The photo shows the real robot.'; stEl.textContent = 'offline'; });
-}, { rootMargin: '700px 0px' });
+};
+const bootIO = new IntersectionObserver(es => { if (es[0].isIntersecting) start(); }, { rootMargin: '700px 0px' });
 bootIO.observe(cv);
+// on desktops, load it while the visitor is still reading the top of the page, so it is ready when they arrive
+if (matchMedia('(min-width:1001px)').matches && !(navigator.connection && navigator.connection.saveData)) {
+  const idle = () => (window.requestIdleCallback ? requestIdleCallback(start, { timeout: 4000 }) : setTimeout(start, 1500));
+  if (document.readyState === 'complete') idle(); else addEventListener('load', idle, { once: true });
+}
 
 async function boot() {
   msg.textContent = 'loading the CAD model…'; stEl.textContent = 'loading';
   const ok = r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r; };
-  const [THREE, { OrbitControls }, { toCreasedNormals }, man] = await Promise.all([
-    import('three'), import('three/addons/controls/OrbitControls.js'), import('three/addons/utils/BufferGeometryUtils.js'),
-    fetch('assets/robot.json', { cache: 'no-cache' }).then(ok).then(r => r.json())]);
-  const bin = await fetch(`assets/robot.bin?v=${man.v}`).then(ok).then(r => r.arrayBuffer());   // versioned: json and bin always match
+  const man = JSON.parse($('rman').textContent);   // manifest is inlined by gen_assets.py; the bin is versioned by its hash
+  const [THREE, { OrbitControls }, bin] = await Promise.all([
+    import('three'), import('three/addons/controls/OrbitControls.js'),
+    fetch(`assets/robot.bin?v=${man.v}`).then(ok).then(r => r.arrayBuffer())]);
   const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
   const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 
@@ -1033,20 +1273,27 @@ async function boot() {
     fragmentShader: 'uniform float a; void main(){ gl_FragColor = vec4(0.114, 0.102, 0.086, a); }' });
   const CENTER = V(0, -8, 182), parts = {}, movers = [];
   const { lo, span } = man;
+  // robot_mesh.py precomputes creased normals and ink edges, and stores positions and indices as running
+  // differences (they gzip far better); undoing that is one prefix sum, typed arrays wrap the overflow for us
+  const undelta = (a, step = 1) => { for (let i = step; i < a.length; i++) a[i] += a[i - step]; return a; };
   for (const p of man.parts) {
-    const q = new Uint16Array(bin, p.vOff, p.vCount * 3), pos = new Float32Array(p.vCount * 3);
+    const I = p.u32 ? Uint32Array : Uint16Array;
+    const q = undelta(new Uint16Array(bin, p.vOff, p.vCount * 3), 3), pos = new Float32Array(p.vCount * 3);
     for (let i = 0; i < pos.length; i += 3) {
       pos[i] = lo[0] + q[i] / 65535 * span[0]; pos[i + 1] = lo[1] + q[i + 1] / 65535 * span[1]; pos[i + 2] = lo[2] + q[i + 2] / 65535 * span[2];
     }
     const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    g.setIndex(new THREE.BufferAttribute(p.u32 ? new Uint32Array(bin, p.iOff, p.iCount) : new Uint16Array(bin, p.iOff, p.iCount), 1));
+    const pa = new THREE.BufferAttribute(pos, 3);
+    g.setAttribute('position', pa);
+    g.setAttribute('normal', new THREE.BufferAttribute(new Int8Array(bin, p.nOff, p.vCount * 3), 3, true));
+    g.setIndex(new THREE.BufferAttribute(undelta(new I(bin, p.iOff, p.iCount)), 1));
     g.computeBoundingBox();
     const c = g.boundingBox.getCenter(V());
-    const lines = new THREE.LineSegments(new THREE.EdgesGeometry(g, 32), edge[p.color]);
-    const sg = toCreasedNormals(g, Math.PI / 6), m = new THREE.Mesh(sg, mat[p.color]); g.dispose();
-    m.add(lines);
-    if (p.color === 'shell') m.add(new THREE.Mesh(sg, outline)); GROUP[p.group].add(m); parts[p.name] = m;
+    const eg = new THREE.BufferGeometry(); eg.setAttribute('position', pa);
+    eg.setIndex(new THREE.BufferAttribute(undelta(new I(bin, p.eOff, p.eCount)), 1));
+    const m = new THREE.Mesh(g, mat[p.color]);
+    m.add(new THREE.LineSegments(eg, edge[p.color]));
+    if (p.color === 'shell') m.add(new THREE.Mesh(g, outline)); GROUP[p.group].add(m); parts[p.name] = m;
     movers.push({ o: m, base: V(), dir: c.clone().sub(CENTER).multiplyScalar(p.color === 'shell' ? 1.15 : .5), c });
   }
 
@@ -1059,9 +1306,13 @@ async function boot() {
   gHead.add(face);
   const disp = movers.find(m => m.o === parts.waveshare_display_v2_1);
   movers.push({ o: face, base: face.position.clone(), dir: disp ? disp.dir : V() });
+  let faceKey = '';
   function drawFace(lx, ly, blink) {
-    ex.fillStyle = '#10131a'; ex.fillRect(0, 0, 512, 288);
     const w = 100, h = Math.max(6, 124 * (1 - blink));
+    const key = `${Math.round(lx * 80)} ${Math.round(ly * 60)} ${Math.round(h)}`;   // half-pixel steps on a 512 px screen
+    if (key === faceKey) return;   // same picture: no redraw, no texture upload
+    faceKey = key;
+    ex.fillStyle = '#10131a'; ex.fillRect(0, 0, 512, 288);
     for (const cx of [168, 344]) {
       const x = cx + lx * 40, y = 146 - ly * 30;
       const gr = ex.createLinearGradient(0, y - h / 2, 0, y + h / 2);
@@ -1196,12 +1447,310 @@ async function boot() {
     renderer.render(scene, camera);
   }
 
+  try { await renderer.compileAsync(scene, camera); } catch (e) { /* older browsers compile on the first frame */ }
   msg.textContent = '';
-  let vis = true, raf = 0;
-  function loop(now) { frame(now); raf = vis ? requestAnimationFrame(loop) : 0; }
-  new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis && !raf) { last = performance.now(); raf = requestAnimationFrame(loop); } }).observe(cv);
+  const host = cv.closest('.sheet');
+  let vis = true, raf = 0, under = host.classList.contains('under');
+  const wake = () => { if (vis && !under && !raf) { last = performance.now(); raf = requestAnimationFrame(loop); } };
+  // while the page scrolls the robot holds still and picks up where it was once it stops (the GPU is moving the page)
+  let scrollT = -1e9; addEventListener('scroll', () => { scrollT = performance.now(); }, { passive: true });
+  function loop(now) { if (now - scrollT > 150) frame(now); else last = now; raf = vis && !under ? requestAnimationFrame(loop) : 0; }
+  new IntersectionObserver(es => { vis = es[0].isIntersecting; wake(); }).observe(cv);
+  host.addEventListener('cover', e => { under = e.detail; wake(); });   // fully covered by the next sheet
   new ResizeObserver(fit).observe(cv);
   raf = requestAnimationFrame(loop);
+}
+</script>
+<script type="module">
+/* Detail E: the desk under the drawing. The author's own desk (a green cutting mat and a black keyboard) rebuilt in
+   three.js. It is rendered once into a canvas taller than the window; scrolling only slides that canvas (a CSS
+   scroll-driven animation, so the compositor does it). The keycaps live in a second, small canvas over the keyboard,
+   so a key press redraws a quarter of the pixels; nothing else is ever redrawn except on resize.
+   Narrower screens keep the CSS cutting-mat grid behind the sheet. Type on your keyboard: so does this one. */
+const wideQ = matchMedia('(min-width:1600px)');
+let deskStarted = false;
+const startDesk = () => {
+  if (deskStarted || !wideQ.matches || (navigator.connection && navigator.connection.saveData)) return;
+  deskStarted = true;
+  desk().catch(e => console.warn('desk:', e));
+};
+if (document.readyState === 'complete') startDesk(); else addEventListener('load', startDesk, { once: true });
+wideQ.addEventListener('change', startDesk);
+
+async function desk() {
+  const THREE = await import('three');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const PX = 3.2;                          // scene units are CSS pixels at desk level: 3.2 px per millimetre
+  const MW = 540, MH = 640, BAND = 70;     // cutting mat in mm; the side bands get full detail, the middle hides under the sheet
+  const MAT_TOP = -80, MAT_Z = 9.6;        // the mat starts 80 px below the window top; 3 mm thick
+  const TRAVEL = 600;                      // the desk slides this far while the page scrolls from top to bottom (matches the CSS)
+  const SHEET = 1440;                      // the drawing sheet's width when this runs (screens >= 1600 px)
+
+  const cv = document.createElement('canvas'); cv.id = 'desk'; cv.setAttribute('aria-hidden', 'true');
+  document.body.prepend(cv);
+  const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'low-power' });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+  const aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  const scene = new THREE.Scene(); scene.background = new THREE.Color('#25272a');
+  const camera = new THREE.PerspectiveCamera(30, 1, 100, 5000);
+  const hemi = new THREE.HemisphereLight(0xfff3e2, 0x2c2c2a, 1.45); hemi.position.set(0, 0, 1); scene.add(hemi);
+  const sun = new THREE.DirectionalLight(0xffffff, 1.45); sun.position.set(-.45, .6, 1); scene.add(sun);
+  const kv = document.createElement('canvas'); kv.id = 'keys'; kv.setAttribute('aria-hidden', 'true'); cv.after(kv);
+  const keyR = new THREE.WebGLRenderer({ canvas: kv, antialias: true, alpha: true, powerPreference: 'low-power' });
+  keyR.setPixelRatio(renderer.getPixelRatio()); keyR.setClearColor(0x000000, 0);
+  const keyScene = new THREE.Scene(), keyCam = camera.clone(); keyScene.add(hemi.clone(), sun.clone());
+
+  const pause = () => new Promise(r => setTimeout(r, 0));   // building is split into short tasks so the page stays responsive
+  const ctx2d = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c.getContext('2d'); };
+  const texOf = (g, srgb = true) => { const t = new THREE.CanvasTexture(g.canvas); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = aniso; return t; };
+  const roundRect = (p, x, y, w, h, r) => {   // works for a THREE.Shape and for a 2D canvas path
+    p.moveTo(x + r, y); p.lineTo(x + w - r, y); p.quadraticCurveTo(x + w, y, x + w, y + r); p.lineTo(x + w, y + h - r);
+    p.quadraticCurveTo(x + w, y + h, x + w - r, y + h); p.lineTo(x + r, y + h); p.quadraticCurveTo(x, y + h, x, y + h - r);
+    p.lineTo(x, y + r); p.quadraticCurveTo(x, y, x + r, y);
+  };
+  const softRect = (w, h, blur) => {         // a blurred black rectangle, for contact shadows
+    const g = ctx2d(w + 4 * blur, h + 4 * blur);
+    g.shadowColor = '#000'; g.shadowBlur = blur; g.shadowOffsetX = 1e4; g.fillRect(2 * blur - 1e4, 2 * blur, w, h);
+    return texOf(g, false);
+  };
+  const shadowMat = (map, opacity) => new THREE.MeshBasicMaterial({ color: 0x000000, map, transparent: true, opacity, depthWrite: false });
+
+  /* desk: dark felt */
+  {
+    const g = ctx2d(256, 256); g.fillStyle = '#2a2b2e'; g.fillRect(0, 0, 256, 256); g.lineWidth = .8;
+    for (let i = 0; i < 2600; i++) {
+      const x = Math.random() * 256, y = Math.random() * 256, a = Math.random() * Math.PI, l = 2 + Math.random() * 6;
+      g.strokeStyle = Math.random() < .5 ? 'rgba(255,255,255,.045)' : 'rgba(0,0,0,.16)';
+      g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke();
+    }
+    const t = texOf(g); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(8000 / 320, 8000 / 320);
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(8000, 8000), new THREE.MeshLambertMaterial({ map: t }));
+    m.position.set(0, -1500, 0); scene.add(m);
+  }
+  await pause();
+
+  /* cutting mat: a green slab, white markings on its two side bands, a plain grid in the middle */
+  const matY = MAT_TOP - MH * PX / 2;
+  {
+    const sh = new THREE.Mesh(new THREE.PlaneGeometry(MW * PX + 70, MH * PX + 70), shadowMat(softRect(MW * PX / 8, MH * PX / 8, 5), .55));
+    sh.position.set(6, matY - 6, .4); scene.add(sh);
+    const shape = new THREE.Shape(); roundRect(shape, -MW * PX / 2, MAT_TOP - MH * PX, MW * PX, MH * PX, 5 * PX);
+    scene.add(new THREE.Mesh(new THREE.ExtrudeGeometry(shape, { depth: MAT_Z, bevelEnabled: false, curveSegments: 6 }),
+      [new THREE.MeshLambertMaterial({ color: '#2a8a72' }), new THREE.MeshLambertMaterial({ color: '#1d634f' })]));
+  }
+  function marks(g) {   // the whole mat in millimetres, y down; text is turned 90 degrees, as in the photo of the desk
+    const text = (s, x, y, size = 3.1) => { g.save(); g.translate(x, y); g.rotate(Math.PI / 2); g.font = `600 ${size}px Arial,Helvetica,sans-serif`; g.fillText(s, 0, 0); g.restore(); };
+    const seg = (x1, y1, x2, y2) => { g.moveTo(x1, y1); g.lineTo(x2, y2); };
+    const polar = (cx, cy, r, deg) => [cx + Math.cos(deg * Math.PI / 180) * r, cy + Math.sin(deg * Math.PI / 180) * r];
+    g.strokeStyle = g.fillStyle = 'rgba(255,255,255,.86)'; g.lineWidth = .3; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.beginPath();
+    for (let x = 10; x <= MW - 10; x += 10) seg(x, 10, x, MH - 10);
+    for (let y = 10; y <= MH - 10; y += 10) seg(10, y, MW - 10, y);
+    for (let y = 1; y < MH; y++) { const l = y % 10 ? (y % 5 ? 1.4 : 2.2) : 3.2; seg(0, y, l, y); seg(MW, y, MW - l, y); }
+    for (let x = 1; x < MW; x++) { const l = x % 10 ? (x % 5 ? 1.4 : 2.2) : 3.2; seg(x, 0, x, l); }
+    g.stroke();
+    for (let y = 10; y < MH - 5; y += 10) { text(String(y), 6.2, y); text(String(y), MW - 6.2, y); }
+    for (let x = 10; x < MW - 5; x += 10) text(String(x), x, 6.2);
+    text('0', 6.2, 6.2);
+    g.save(); g.beginPath(); g.rect(10, 10, MW - 20, MH - 20); g.clip();
+    // angle fan and protractor
+    g.beginPath(); for (let a = 0; a < 360; a += 15) seg(62, 96, ...polar(62, 96, 700, a)); g.stroke();
+    g.beginPath(); g.arc(62, 96, 50, Math.PI / 2, Math.PI * 1.5);
+    for (let d = 0; d <= 180; d++) { const l = d % 10 ? (d % 5 ? 1.2 : 2) : 3.2; seg(...polar(62, 96, 50, 90 + d), ...polar(62, 96, 50 - l, 90 + d)); }
+    g.stroke();
+    for (let d = 0; d <= 180; d += 10) text(String(d), ...polar(62, 96, 44.5, 90 + d), 2.5);
+    // nested hexagons, labelled by width
+    for (const r of [5, 10, 20, 30, 40, 50]) {
+      g.beginPath(); for (let k = 0; k <= 6; k++) { const [x, y] = polar(38, 226, r, k * 60); k ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke();
+      if (r > 5) text(String(2 * r), 38 - r + 4, 226, 2.8);
+    }
+    // ring gauges
+    for (const [cx, cy, rs] of [[40, 345, [5, 15, 25, 35, 45]], [508, 150, [10, 20, 30, 40, 50]], [512, 520, [5, 15, 25, 35]]]) {
+      for (const r of rs) { g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.stroke(); text(String(r), cx, cy - r + 3, 2.6); }
+    }
+    // angle triangles
+    for (const [x, y, list] of [[24, 440, [10, 20, 30, 40]], [505, 340, [5, 15, 25, 35]]]) {
+      for (const a of list) {
+        const hw = 34 * Math.tan(a * Math.PI / 360);
+        g.beginPath(); g.moveTo(x, y - 34); g.lineTo(x - hw, y); g.lineTo(x + hw, y); g.closePath(); g.stroke();
+        text(String(a), x + hw - 2.5, y - 3, 2.4);
+      }
+    }
+    g.restore();
+  }
+  const BPX = 4.8;   // canvas pixels per mm in the side bands
+  const bandTex = x0 => {
+    const g = ctx2d(Math.ceil(BAND * BPX), Math.ceil(MH * BPX));
+    g.scale(BPX, BPX); g.translate(-x0, 0);
+    g.beginPath(); g.rect(x0, 0, BAND, MH); g.clip();
+    g.beginPath(); roundRect(g, 0, 0, MW, MH, 5); g.clip();
+    marks(g);
+    return texOf(g);
+  };
+  const overlay = map => new THREE.MeshLambertMaterial({ map, transparent: true, depthWrite: false });
+  for (const [x0, cx] of [[0, -(MW / 2 - BAND / 2) * PX], [MW - BAND, (MW / 2 - BAND / 2) * PX]]) {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(BAND * PX, MH * PX), overlay(bandTex(x0)));
+    m.position.set(cx, matY, MAT_Z + .3); scene.add(m);
+    await pause();
+  }
+  {
+    const g = ctx2d(64, 64); g.fillStyle = 'rgba(255,255,255,.86)'; g.fillRect(31, 0, 1.9, 64); g.fillRect(0, 31, 64, 1.9);
+    const t = texOf(g); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set((MW - 2 * BAND) / 10, (MH - 20) / 10); t.offset.set(.5, .5);
+    const m = new THREE.Mesh(new THREE.PlaneGeometry((MW - 2 * BAND) * PX, (MH - 20) * PX), overlay(t));
+    m.position.set(0, matY, MAT_Z + .3); scene.add(m);
+  }
+
+  /* keyboard: full-size ANSI, turned like on the desk (space bar towards the mat, Esc at the top) */
+  const U = 19.05 * PX, M = .45 * U, GAP = 3.4, INSET = 8, KEY_H = 24, CASE_H = 44;
+  const L = [];   // [code, legend, x (u), y (u), w, h]
+  const row = (y, keys) => { let x = 0; for (const k of keys) { if (typeof k === 'number') { x += k; continue; } const [c, s, w = 1, h = 1] = k; L.push([c, s, x, y, w, h]); x += w; } };
+  const ks = (codes, labels) => codes.split(' ').map((c, i) => [c, labels[i]]);
+  row(0, [['Escape', 'Esc'], 1, ...ks('F1 F2 F3 F4', ['F1', 'F2', 'F3', 'F4']), .5, ...ks('F5 F6 F7 F8', ['F5', 'F6', 'F7', 'F8']), .5,
+    ...ks('F9 F10 F11 F12', ['F9', 'F10', 'F11', 'F12']), .25, ['PrintScreen', 'Print\nScreen'], ['ScrollLock', 'Scroll\nLock'], ['Pause', 'Pause\nBreak']]);
+  row(1.5, [...ks('Backquote Digit1 Digit2 Digit3 Digit4 Digit5 Digit6 Digit7 Digit8 Digit9 Digit0 Minus Equal',
+    ['~\n`', '!\n1', '@\n2', '#\n3', '$\n4', '%\n5', '^\n6', '&\n7', '*\n8', '(\n9', ')\n0', '_\n-', '+\n=']), ['Backspace', 'Backspace', 2], .25,
+    ['Insert', 'Insert'], ['Home', 'Home'], ['PageUp', 'Page\nUp'], .25, ['NumLock', 'Num\nLock'], ['NumpadDivide', '/'], ['NumpadMultiply', '*'], ['NumpadSubtract', '-']]);
+  row(2.5, [['Tab', 'Tab', 1.5], ...ks('KeyQ KeyW KeyE KeyR KeyT KeyY KeyU KeyI KeyO KeyP BracketLeft BracketRight', [...'QWERTYUIOP', '{\n[', '}\n]']),
+    ['Backslash', '|\n\\', 1.5], .25, ['Delete', 'Delete'], ['End', 'End'], ['PageDown', 'Page\nDown'], .25,
+    ['Numpad7', '7\nHome'], ['Numpad8', '8\n▲'], ['Numpad9', '9\nPgUp'], ['NumpadAdd', '+', 1, 2]]);
+  row(3.5, [['CapsLock', 'Caps\nLock', 1.75], ...ks('KeyA KeyS KeyD KeyF KeyG KeyH KeyJ KeyK KeyL Semicolon Quote', [...'ASDFGHJKL', ':\n;', '"\n\'']),
+    ['Enter', 'Enter', 2.25], 3.5, ['Numpad4', '4\n◄'], ['Numpad5', '5'], ['Numpad6', '6\n►']]);
+  row(4.5, [['ShiftLeft', 'Shift', 2.25], ...ks('KeyZ KeyX KeyC KeyV KeyB KeyN KeyM Comma Period Slash', [...'ZXCVBNM', '<\n,', '>\n.', '?\n/']),
+    ['ShiftRight', 'Shift', 2.75], 1.25, ['ArrowUp', '▲'], 1.25, ['Numpad1', '1\nEnd'], ['Numpad2', '2\n▼'], ['Numpad3', '3\nPgDn'], ['NumpadEnter', 'Enter', 1, 2]]);
+  row(5.5, [['ControlLeft', 'Ctrl', 1.25], ['MetaLeft', '', 1.25], ['AltLeft', 'Alt', 1.25], ['Space', '', 6.25], ['AltRight', 'Alt', 1.25],
+    ['MetaRight', '', 1.25], ['ContextMenu', '☰', 1.25], ['ControlRight', 'Ctrl', 1.25], .25, ['ArrowLeft', '◄'], ['ArrowDown', '▼'], ['ArrowRight', '►'], .25,
+    ['Numpad0', '0\nIns', 2], ['NumpadDecimal', '.\nDel']]);
+  const KL = 22.5 * U + 2 * M, KD = 6.5 * U + 2 * M;
+  const kb = new THREE.Group();
+  kb.rotation.z = -Math.PI / 2;
+  kb.position.set(SHEET / 2 + 70 + KD / 2, -50 - KL / 2, MAT_Z);   // front edge 70 px right of the sheet, on the mat's edge
+  scene.add(kb);
+  {
+    const sh = new THREE.Mesh(new THREE.PlaneGeometry(KD + 110, KL + 110), shadowMat(softRect(KD / 4, KL / 4, 6), .6));
+    sh.position.set(kb.position.x + 16, kb.position.y - 20, MAT_Z + .6); scene.add(sh);
+    const shape = new THREE.Shape(); roundRect(shape, -KL / 2, -KD / 2, KL, KD, 20);
+    kb.add(new THREE.Mesh(new THREE.ExtrudeGeometry(shape, { depth: CASE_H - 5, bevelEnabled: true, bevelThickness: 5, bevelSize: 5, bevelSegments: 2, curveSegments: 6 }),
+      new THREE.MeshStandardMaterial({ color: '#141517', roughness: .55 })));
+  }
+  // legends: one atlas, every key gets a cell shaped like its top face
+  const APX = 1.6, cells = []; let ax = 1, ay = 1, rh = 0;
+  for (const k of L) {
+    const w = Math.ceil((k[4] * U - GAP - 2 * INSET) * APX), h = Math.ceil((k[5] * U - GAP - 2 * INSET) * APX);
+    if (ax + w + 1 > 2048) { ax = 1; ay += rh + 3; rh = 0; }
+    cells.push([ax, ay, w, h]); ax += w + 3; rh = Math.max(rh, h);
+  }
+  const AH = 2 ** Math.ceil(Math.log2(ay + rh + 2)), ag = ctx2d(2048, AH);
+  ag.fillStyle = '#1d1e21'; ag.fillRect(0, 0, 2048, AH);
+  ag.fillStyle = '#ecebe6'; ag.textAlign = 'center'; ag.textBaseline = 'middle';
+  L.forEach((k, i) => {
+    if (!k[1]) return;
+    const [x, y, w, h] = cells[i], lines = k[1].split('\n'), fs = lines.length === 1 && k[1].length === 1 ? 30 : k[1].length > 6 ? 15 : 18;
+    ag.font = `600 ${fs}px Arial,Helvetica,sans-serif`;
+    lines.forEach((s, j) => ag.fillText(s, x + w / 2, y + h / 2 + (j - (lines.length - 1) / 2) * fs * 1.2));
+  });
+  const atlas = texOf(ag);
+  await pause();
+  // one instanced keycap: a frustum whose size comes per key; the shader shapes it, flat shading lights it
+  const cap = new THREE.BufferGeometry(), P = [], UV = [];
+  const corners = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
+  for (const [sx, sy] of corners) { P.push(sx, sy, 1); UV.push((sx + 1) / 2, (sy + 1) / 2); }   // top face
+  for (const [sx, sy] of corners) { P.push(sx, sy, 1); UV.push(.04, .04); }                     // top ring of the sides
+  for (const [sx, sy] of corners) { P.push(sx, sy, 0); UV.push(.04, .04); }                     // bottom ring
+  const IDX = [0, 1, 2, 0, 2, 3];
+  for (let i = 0; i < 4; i++) { const j = (i + 1) % 4; IDX.push(8 + i, 8 + j, 4 + j, 8 + i, 4 + j, 4 + i); }
+  cap.setAttribute('position', new THREE.Float32BufferAttribute(P, 3));
+  cap.setAttribute('normal', new THREE.Float32BufferAttribute(new Array(P.length).fill(0), 3));
+  cap.setAttribute('uv', new THREE.Float32BufferAttribute(UV, 2)); cap.setIndex(IDX);
+  const sizes = new Float32Array(L.length * 2), uvr = new Float32Array(L.length * 4), base = [];
+  L.forEach((k, i) => {
+    sizes.set([k[4] * U - GAP, k[5] * U - GAP], i * 2);
+    const [x, y, w, h] = cells[i]; uvr.set([x / 2048, 1 - (y + h) / AH, w / 2048, h / AH], i * 4);
+    base.push([-KL / 2 + M + (k[2] + k[4] / 2) * U, KD / 2 - M - (k[3] + k[5] / 2) * U]);
+  });
+  cap.setAttribute('aSize', new THREE.InstancedBufferAttribute(sizes, 2));
+  cap.setAttribute('aUv', new THREE.InstancedBufferAttribute(uvr, 4));
+  const glow = new THREE.InstancedBufferAttribute(new Float32Array(L.length), 1); cap.setAttribute('aGlow', glow);
+  const capMat = new THREE.MeshStandardMaterial({ map: atlas, roughness: .62, flatShading: true });
+  capMat.onBeforeCompile = s => {   // shape each cap from its size, pick its legend cell, light it orange while pressed
+    s.vertexShader = `attribute vec2 aSize;\nattribute vec4 aUv;\nattribute float aGlow;\nvarying float vGlow;\n${s.vertexShader}`
+      .replace('#include <begin_vertex>', `vec3 transformed = vec3(position.xy * (aSize * .5 - position.z * ${INSET.toFixed(1)}), position.z * ${KEY_H.toFixed(1)});\nvGlow = aGlow;`)
+      .replace('#include <uv_vertex>', '#include <uv_vertex>\nvMapUv = aUv.xy + uv * aUv.zw;');
+    s.fragmentShader = `varying float vGlow;\n${s.fragmentShader}`
+      .replace('#include <map_fragment>', '#include <map_fragment>\ndiffuseColor.rgb = mix(diffuseColor.rgb, vec3(1., .36, .12), vGlow * .55);')
+      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += vec3(1., .3, .08) * vGlow * .3;');
+  };
+  const keysG = new THREE.Group(); keysG.position.copy(kb.position); keysG.rotation.copy(kb.rotation); keyScene.add(keysG);
+  const caps = new THREE.InstancedMesh(cap, capMat, L.length); caps.frustumCulled = false; keysG.add(caps);
+  const mtx = new THREE.Matrix4(), press = new Float32Array(L.length), want = new Float32Array(L.length), up = new Uint8Array(L.length);
+  const setKey = i => { caps.setMatrixAt(i, mtx.makeTranslation(base[i][0], base[i][1], CASE_H - 6 - press[i] * 9)); };
+  L.forEach((_, i) => setKey(i));
+  // lock lights above the number pad
+  const ledOn = new THREE.MeshBasicMaterial({ color: '#6dff77' }), ledOff = new THREE.MeshBasicMaterial({ color: '#22352a' });
+  const leds = [19.3, 20.5, 21.7].map((u, i) => {
+    const m = new THREE.Mesh(new THREE.CircleGeometry(3.6, 16), i === 0 ? ledOn : ledOff);
+    m.position.set(-KL / 2 + M + u * U, KD / 2 - M - .5 * U, CASE_H + .5); keysG.add(m); return m;
+  });
+
+  /* camera: one scene unit = one CSS pixel at desk level, so the mat grid lines up with the page.
+     The canvas covers the window plus TRAVEL; its top is the window top when the page is at the top. */
+  let W = 1, Ht = 1, queued = false, dirty = false, capsOn = false, full = true;
+  const glowV = new Float32Array(L.length);
+  function size() {
+    W = document.documentElement.clientWidth; Ht = innerHeight + TRAVEL;
+    renderer.setSize(W, Ht, false); cv.style.height = Ht + 'px'; camera.aspect = W / Ht;
+    const D = Ht / 2 / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)); camera.near = D / 4; camera.far = D * 2;
+    camera.updateProjectionMatrix(); camera.position.set(0, -Ht / 2, D); camera.lookAt(0, -Ht / 2, 0); camera.updateMatrixWorld();
+    // the keyboard's box (keys pressed or not) projected to canvas pixels, with a little room
+    let x0 = W, y0 = Ht, x1 = 0, y1 = 0; const p = new THREE.Vector3(), kx = kb.position.x, ky = kb.position.y;
+    for (const dx of [-1, 1]) for (const dy of [-1, 1]) for (const z of [MAT_Z, MAT_Z + CASE_H + KEY_H]) {
+      p.set(kx + dx * (KD / 2 + 8), ky + dy * (KL / 2 + 8), z).project(camera);
+      const sx = (p.x + 1) / 2 * W, sy = (1 - p.y) / 2 * Ht; x0 = Math.min(x0, sx); x1 = Math.max(x1, sx); y0 = Math.min(y0, sy); y1 = Math.max(y1, sy);
+    }
+    x0 = Math.max(0, Math.floor(x0) - 4); y0 = Math.max(0, Math.floor(y0) - 4); x1 = Math.min(W, Math.ceil(x1) + 4); y1 = Math.min(Ht, Math.ceil(y1) + 4);
+    const kw = Math.max(1, x1 - x0), kh = Math.max(1, y1 - y0);
+    keyR.setSize(kw, kh, false); Object.assign(kv.style, { left: x0 + 'px', top: y0 + 'px', width: kw + 'px', height: kh + 'px' });
+    keyCam.copy(camera); keyCam.setViewOffset(W, Ht, x0, y0, kw, kh);
+    full = true;
+  }
+  function frame() {
+    queued = false;
+    if (!wideQ.matches) return;
+    let again = false;
+    for (let i = 0; i < L.length; i++) {
+      if (up[i] && press[i] >= 1) { up[i] = 0; want[i] = 0; }
+      const g = Math.max(press[i], glowV[i] - (reduce ? 1 : .06));   // the orange fades slower than the key comes back up
+      if (g !== glowV[i]) { glowV[i] = Math.max(0, g); glow.array[i] = glowV[i]; glow.needsUpdate = true; dirty = true; if (glowV[i] > 0) again = true; }
+      if (press[i] === want[i]) continue;
+      press[i] = reduce ? want[i] : want[i] > press[i] ? Math.min(want[i], press[i] + .4) : Math.max(want[i], press[i] - .22);
+      setKey(i); dirty = true;
+      if (press[i] !== want[i] || up[i]) again = true;
+    }
+    if (dirty) { caps.instanceMatrix.needsUpdate = true; dirty = false; }
+    if (full) { renderer.render(scene, camera); full = false; cv.classList.add('on'); kv.classList.add('on'); }
+    keyR.render(keyScene, keyCam);
+    if (again) kick();
+  }
+  const kick = () => { if (!queued) { queued = true; requestAnimationFrame(frame); } };
+  size();
+  try { await Promise.all([renderer.compileAsync(scene, camera), keyR.compileAsync(keyScene, keyCam)]); } catch (e) { /* compiles on first draw instead */ }
+  await pause();
+  frame();
+  addEventListener('resize', () => { size(); kick(); });
+  wideQ.addEventListener('change', () => { cv.hidden = kv.hidden = !wideQ.matches; if (wideQ.matches) { size(); kick(); } });
+  // browsers without scroll-driven animations: slide it from a scroll listener (a transform only, no redraw)
+  if (!CSS.supports('animation-timeline: scroll()') && !reduce) {
+    let slideQ = false;
+    const slide = () => { slideQ = false; const max = document.documentElement.scrollHeight - innerHeight; cv.style.transform = kv.style.transform = `translateY(${-(max > 0 ? Math.min(1, scrollY / max) : 0) * TRAVEL}px)`; };
+    addEventListener('scroll', () => { if (!slideQ) { slideQ = true; requestAnimationFrame(slide); } }, { passive: true }); slide();
+  }
+  const byCode = new Map(L.map((k, i) => [k[0], i]));
+  const lock = e => {
+    const on = !!(e.getModifierState && e.getModifierState('CapsLock'));
+    if (on !== capsOn) { capsOn = on; leds[1].material = on ? ledOn : ledOff; kick(); }
+  };
+  addEventListener('keydown', e => { lock(e); const i = byCode.get(e.code); if (i != null) { want[i] = 1; up[i] = 0; kick(); } });
+  addEventListener('keyup', e => { lock(e); const i = byCode.get(e.code); if (i != null) { up[i] = 1; kick(); } });   // released once fully down, so a quick tap still shows
+  addEventListener('blur', () => { want.fill(0); up.fill(0); kick(); });
 }
 </script>
 
